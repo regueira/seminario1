@@ -1,8 +1,11 @@
-package ar.tallerges;
+package ar.tallerges.modelo;
+
+import java.time.Year;
 
 /**
- * Representa un vehículo asociado a un cliente del taller.
- * Incluye validación estática del año para garantizar coherencia de los datos registrados.
+ * Entidad del dominio que representa un vehículo asociado a un cliente.
+ * Incluye una validación estática del año para garantizar la coherencia de los datos
+ * antes de persistirlos en la base.
  */
 public class Vehiculo {
 
@@ -25,17 +28,27 @@ public class Vehiculo {
         this.kilometraje = kilometraje;
     }
 
-    // Valida que el año esté en el rango razonable para un vehículo en circulación
+    /**
+     * Valida que el año esté en un rango razonable: desde 1950 hasta el año actual + 1
+     * (para admitir modelos del año siguiente comercializados de forma anticipada).
+     */
     public static boolean validarAnio(int anio) {
-        return anio >= 1950 && anio <= 2027;
+        int maximo = Year.now().getValue() + 1;
+        return anio >= 1950 && anio <= maximo;
     }
 
     public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public int getClienteId() { return clienteId; }
+    public void setClienteId(int clienteId) { this.clienteId = clienteId; }
     public String getMarca() { return marca; }
+    public void setMarca(String marca) { this.marca = marca; }
     public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
     public int getAnio() { return anio; }
+    public void setAnio(int anio) { this.anio = anio; }
     public String getPatente() { return patente; }
+    public void setPatente(String patente) { this.patente = patente; }
     public int getKilometraje() { return kilometraje; }
     public void setKilometraje(int kilometraje) { this.kilometraje = kilometraje; }
 

@@ -1,11 +1,12 @@
-package ar.tallerges;
+package ar.tallerges.modelo;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Representa un cliente del taller. Aplica encapsulamiento:
+ * Entidad del dominio que representa un cliente del taller. Aplica encapsulamiento:
  * todos los atributos son privados y se acceden mediante getters y setters públicos.
+ * Mantiene en memoria la lista de sus vehículos (relación 1 a muchos).
  */
 public class Cliente {
 
@@ -30,16 +31,19 @@ public class Cliente {
         this.vehiculos = new ArrayList<>();
     }
 
-    // Asocia un vehículo registrado a este cliente
+    // Asocia un vehículo a este cliente (relación en memoria)
     public void agregarVehiculo(Vehiculo vehiculo) {
         vehiculos.add(vehiculo);
     }
 
     public List<Vehiculo> getVehiculos() { return vehiculos; }
+    public void setVehiculos(List<Vehiculo> vehiculos) { this.vehiculos = vehiculos; }
     public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public String getDni() { return dni; }
+    public void setDni(String dni) { this.dni = dni; }
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public String getEmail() { return email; }
@@ -51,7 +55,6 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return String.format("[%d] %s | DNI: %s | Tel: %s | Vehículos: %d",
-                id, nombre, dni, telefono, vehiculos.size());
+        return String.format("[%d] %s | DNI: %s | Tel: %s", id, nombre, dni, telefono);
     }
 }

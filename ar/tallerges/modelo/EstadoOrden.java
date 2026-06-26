@@ -1,4 +1,4 @@
-package ar.tallerges;
+package ar.tallerges.modelo;
 
 /**
  * Estados del ciclo de vida de una orden de trabajo.

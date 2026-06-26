@@ -1,10 +1,10 @@
-package ar.tallerges;
+package ar.tallerges.modelo;
 
 /**
  * Clase abstracta que representa un ítem del catálogo del taller.
- * Abstrae los atributos comunes de servicios y repuestos (nombre, precio, categoría).
- * Las subclases concretas (Servicio, Repuesto) implementan getDescripcionCompleta()
- * con la información específica de cada tipo.
+ * Abstrae los atributos comunes a servicios y repuestos (nombre, precio, categoría) y define
+ * el método abstracto getDescripcionCompleta(), que cada subclase concreta (Servicio, Repuesto)
+ * resuelve con la información específica de su tipo. No puede instanciarse directamente.
  */
 public abstract class ItemCatalogo {
 
@@ -27,15 +27,16 @@ public abstract class ItemCatalogo {
         this.activo = true;
     }
 
-    // Cada subclase describe el ítem con sus atributos específicos
+    // Cada subclase describe el ítem con sus atributos específicos (polimorfismo)
     public abstract String getDescripcionCompleta();
 
-    // Calcula el precio con IVA del 21% aplicado sobre el precio base
+    // Calcula el precio final con IVA del 21% aplicado sobre el precio base
     public double calcularPrecioConIva() {
         return precioUnitario * 1.21;
     }
 
     public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public String getDescripcion() { return descripcion; }

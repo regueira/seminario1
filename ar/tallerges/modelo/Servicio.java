@@ -1,9 +1,11 @@
-package ar.tallerges;
+package ar.tallerges.modelo;
 
 /**
  * Subclase concreta de ItemCatalogo que representa un servicio ofrecido por el taller.
- * Extiende la abstracción del catálogo e incorpora el atributo duracionEstimadaHoras,
- * propio de los servicios (no aplica a repuestos).
+ * Hereda los atributos comunes del catálogo e incorpora duracionEstimadaHoras, propio de los
+ * servicios. En el prototipo, este atributo específico se mantiene en memoria: la tabla unificada
+ * items_catalogo (patrón table-per-hierarchy) sólo persiste los atributos comunes. El esquema
+ * admite migrar a tablas por subtipo el día que los atributos diverjan.
  */
 public class Servicio extends ItemCatalogo {
 
@@ -15,11 +17,11 @@ public class Servicio extends ItemCatalogo {
         this.duracionEstimadaHoras = duracionEstimadaHoras;
     }
 
-    // Implementa el método abstracto con el formato de descripción de un servicio
+    // Implementa el método abstracto con el formato propio de un servicio
     @Override
     public String getDescripcionCompleta() {
-        return String.format("SERVICIO: %s | Precio: $%.2f | Duración estimada: %d hs | Categoría: %s",
-                getNombre(), getPrecioUnitario(), duracionEstimadaHoras, getCategoria());
+        return String.format("SERVICIO: %s | Precio: $%.2f | Categoría: %s",
+                getNombre(), getPrecioUnitario(), getCategoria());
     }
 
     public int getDuracionEstimadaHoras() { return duracionEstimadaHoras; }

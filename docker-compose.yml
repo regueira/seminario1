@@ -1,0 +1,31 @@
+# MySQL 8 para validar el script `tallerges.sql` del TP2.
+# Se levanta con `docker compose up -d` y el script se carga automáticamente
+# desde /docker-entrypoint-initdb.d en el primer arranque.
+#
+# Acceso desde el host:
+#   mysql -h 127.0.0.1 -P 3307 -u root -ptallerges tallerges
+#
+# Para reiniciar la base desde cero (re-ejecutar el init script):
+#   docker compose down -v && docker compose up -d
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tallerges-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: tallerges
+      MYSQL_DATABASE: tallerges
+    ports:
+      - "3307:3306"
+    volumes:
+      - ../tallerges.sql:/docker-entrypoint-initdb.d/01-tallerges.sql:ro
+      - tallerges-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ptallerges"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  tallerges-data:

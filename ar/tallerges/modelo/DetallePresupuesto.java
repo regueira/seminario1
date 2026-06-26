@@ -1,9 +1,9 @@
-package ar.tallerges;
+package ar.tallerges.modelo;
 
 /**
- * Representa una línea del presupuesto: un ítem del catálogo con su cantidad y precio.
- * El precio unitario se congela al momento de crear el detalle para preservar
- * el valor histórico de la cotización, independientemente de cambios futuros en el catálogo.
+ * Línea de un presupuesto: un ítem del catálogo con su cantidad y precio unitario.
+ * El precio unitario se congela al crear el detalle para preservar el valor histórico
+ * de la cotización, independientemente de cambios futuros en el precio del catálogo.
  */
 public class DetallePresupuesto {
 
@@ -17,7 +17,14 @@ public class DetallePresupuesto {
         this.precioUnitario = item.getPrecioUnitario();  // congela el precio actual del catálogo
     }
 
-    // Calcula el importe de esta línea: cantidad por precio unitario congelado
+    // Constructor usado por el DAO al reconstruir el detalle desde la base con su precio histórico
+    public DetallePresupuesto(ItemCatalogo item, int cantidad, double precioUnitario) {
+        this.item = item;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
+    }
+
+    // Calcula el importe de la línea: cantidad por precio unitario congelado
     public double calcularSubtotal() {
         return cantidad * precioUnitario;
     }
